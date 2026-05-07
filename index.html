@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Reward Machine</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#0f0f0f;
+        font-family:Arial, sans-serif;
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        text-align:center;
+        width:90%;
+        max-width:700px;
+    }
+
+    h1{
+        font-size:48px;
+        margin-bottom:10px;
+        color:gold;
+    }
+
+    p{
+        color:#ccc;
+        margin-bottom:30px;
+    }
+
+    #rewardBox{
+        background:#1c1c1c;
+        border:4px solid gold;
+        border-radius:25px;
+        min-height:140px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:34px;
+        padding:20px;
+        margin-bottom:30px;
+        box-shadow:0 0 25px rgba(255,215,0,0.4);
+        transition:0.3s;
+    }
+
+    button{
+        padding:18px 45px;
+        font-size:24px;
+        border:none;
+        border-radius:15px;
+        background:gold;
+        color:black;
+        cursor:pointer;
+        font-weight:bold;
+        transition:0.2s;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+    }
+
+    .counter{
+        margin-top:25px;
+        font-size:22px;
+        color:#aaa;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎰 Study Reward Machine</h1>
+
+    <p>
+        Finish your study task → Spin for a reward
+    </p>
+
+    <div id="rewardBox">
+        Your reward appears here
+    </div>
+
+    <button onclick="spinReward()">
+        SPIN
+    </button>
+
+    <div class="counter">
+        Spins: <span id="spinCount">0</span>
+    </div>
+
+</div>
+
+<script>
+
+const rewards = [
+
+  "Coffee ☕",
+  "Cold coffee 🧋",
+  "Tea 🍵",
+  "Chocolate 🍫",
+  "Protein bar 💪",
+  "Favorite snack 🍿",
+  "Ice cream 🍦",
+  "Fruit juice 🧃",
+  "Smoothie 🥤",
+  "Chewing gum 🍬",
+
+  "Anime clip 🎬",
+  "Motivational reel 🔥",
+  "One meme 😂",
+  "Favorite song 🎧",
+  "Podcast break 🎙️",
+  "Movie scene 🎥",
+  "Cricket highlights 🏏",
+  "Short YouTube video ▶️",
+  "Funny video 🤣",
+  "AMV clip ⚡",
+
+  "5-minute walk 🚶",
+  "Sunlight break ☀️",
+  "Stretch break 🧘",
+  "Balcony break 🌿",
+  "Deep breathing session 🌬️",
+  "Cold shower 🚿",
+  "Power nap 😴",
+  "Relaxing music 🎶",
+  "Meditation break 🧘‍♂️",
+  "Nature walk 🌳",
+
+  "XP points ✨",
+  "Gold star ⭐",
+  "Achievement badge 🏅",
+  "Streak fire icon 🔥",
+  "Level up ⬆️",
+  "Pirate rank upgrade 🏴‍☠️",
+  "Captain title 🧢",
+  "Legendary badge 🛡️",
+  "Trophy icon 🏆",
+  "Consistency crown 👑",
+
+  "New wallpaper 🖼️",
+  "Desk sticker 📌",
+  "Fancy pen use 🖊️",
+  "Notebook sticker 📒",
+  "Colorful highlighter use 🖍️",
+  "Study aesthetic setup 📚",
+  "New playlist unlock 🎵",
+  "Favorite hoodie time 🧥",
+  "Comfortable chair break 🪑",
+  "LED light session 💡",
+
+  "Surprise reward box 🎁",
+  "Mystery envelope ✉️",
+  "Reward wheel spin 🎡",
+  "Random bonus XP 🎲",
+  "Secret treat 🍭",
+  "Hidden reward unlock 🔓",
+  "Lucky draw reward 🍀",
+  "Bonus free time ⏳",
+  "Premium reward 💎",
+  "Celebration reward 🎉",
+
+  "Gaming 10 mins 🎮",
+  "Phone check break 📱",
+  "Instagram 5 mins 📸",
+  "Discord break 💬",
+  "Chat with friend 🗣️",
+  "Watch edits 🎞️",
+  "Scroll-free guilt-free break 😌",
+  "Relaxation session 🛋️",
+  "Music headphone session 🎧",
+  "Chill session 😎",
+
+  "Special coffee outside ☕",
+  "Favorite meal 🍽️",
+  "Restaurant treat 🍴",
+  "Pizza reward 🍕",
+  "Burger reward 🍔",
+  "Dessert reward 🍰",
+  "Milkshake 🥤",
+  "Biryani reward 🍛",
+  "Candy reward 🍬",
+  "Homemade snack 🏠",
+
+  "New app icon 📲",
+  "New study wallpaper 📱",
+  "Download new song 🎶",
+  "Add sticker to tracker ✅",
+  "New notebook page 📖",
+  "New pen ink 🖊️",
+  "Study desk upgrade 🧹",
+  "New bookmark 🔖",
+  "Keyboard cleaning satisfaction ⌨️",
+  "Organizing desk reward 🧼",
+
+  "Topper Mode unlock 🧠",
+  "Ultra Instinct mode ⚡",
+  "Beast Mode title 🦁",
+  "Deep Work King badge 👑",
+  "Consistency Haki unlock 🔥",
+  "Focus Master title 🎯",
+  "Elite Rank reward 🏆",
+  "Discipline Aura unlock ✨",
+  "Prime Version badge 🚀",
+  "Legendary Streak title 🌟"
+
+];
+
+let spinCounter = 0;
+
+function spinReward(){
+
+    const rewardBox = document.getElementById("rewardBox");
+
+    let animationCount = 0;
+
+    const interval = setInterval(() => {
+
+        const randomReward =
+            rewards[Math.floor(Math.random() * rewards.length)];
+
+        rewardBox.innerHTML = randomReward;
+
+        animationCount++;
+
+        if(animationCount > 25){
+
+            clearInterval(interval);
+
+            const finalReward =
+                rewards[Math.floor(Math.random() * rewards.length)];
+
+            rewardBox.innerHTML =
+                "🎉 " + finalReward;
+
+            spinCounter++;
+
+            document.getElementById("spinCount").innerText =
+                spinCounter;
+        }
+
+    }, 80);
+
+}
+
+</script>
+
+</body>
+</html>
